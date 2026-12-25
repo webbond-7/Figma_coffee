@@ -1,9 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
+
+@font-face {
+  font-family: 'Anton:Regular';
+  src: url('https://static.figma.com/font/Anton-Regular_2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New:Black';
+  src: url('/fonts/Zen_Kaku_Gothic_New-Black.woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zen Kaku Gothic New:Bold';
+  src: url('/fonts/Zen_Kaku_Gothic_New-Bold.woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Space Grotesk', 'Zen Kaku Gothic New:Bold', sans-serif;
+  --font-display: 'Anton:Regular', Impact, 'Arial Narrow', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --color-ink: #24180f;
+  --color-paper: #f8efdf;
+  --color-honey: #ef9a2e;
+}
+
+@keyframes roast-circle { from { transform: scale(.001); } to { transform: scale(1); } }
+@keyframes roast-word-in { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes roast-word-out { from { transform: translateY(0); } to { transform: translateY(-115%); } }
+@keyframes roast-cup-in { from { transform: rotate(-130deg) scale(.001); } to { transform: rotate(0) scale(1); } }
+@keyframes roast-cup-out { from { transform: rotate(0); visibility: visible; } to { transform: rotate(90deg); visibility: hidden; } }
+@keyframes roast-beans { 0% { transform: rotate(var(--orbit-from)); } 100% { transform: rotate(var(--orbit-to)); } }
+@keyframes roast-note { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
