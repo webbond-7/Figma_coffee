@@ -24,6 +24,8 @@ const frame = 'mx-auto w-full max-w-[1600px] px-5 sm:px-9 lg:px-14';
 const caption = 'font-mono text-sm font-medium uppercase tracking-[.12em]';
 const display = 'font-display uppercase leading-[.99]';
 const action = 'inline-flex min-h-12 items-center justify-center gap-5 rounded-full px-5 text-sm font-bold tracking-[.055em] transition-colors';
+const heroWordSize = (index: number) => index === 1 ? 'min(23cqw, 17.5rem)' : 'min(32cqw, 22.5rem)';
+const heroCupStyle = 'size-full rounded-full object-contain [filter:drop-shadow(4px_9px_0_#24180f30)_drop-shadow(6px_14px_20px_#24180f24)]';
 
 function Icon({ kind, size = 19 }: { kind: 'right' | 'up' | 'down' | 'left' | 'bag' | 'spark' | 'close' | 'pause' | 'play'; size?: number }) {
   const paths = { right: 'M3 12h17m-6-6 6 6-6 6', left: 'M21 12H4m6-6-6 6 6 6', up: 'M5 19 19 5M8 5h11v11', down: 'M12 3v17m-6-6 6 6 6-6', bag: 'M4 8h16l1 13H3L4 8Zm4 2V7a4 4 0 0 1 8 0v3', spark: 'M12 1v22M1 12h22M4.2 4.2l15.6 15.6m0-15.6L4.2 19.8', close: 'm5 5 14 14M19 5 5 19', pause: 'M9 5v14m6-14v14', play: 'm8 5 11 7-11 7V5Z' };
@@ -32,7 +34,7 @@ function Icon({ kind, size = 19 }: { kind: 'right' | 'up' | 'down' | 'left' | 'b
 
 function Photo({ file, alt, className = '', eager = false }: { file: string; alt: string; className?: string; eager?: boolean }) {
   const [failed, setFailed] = useState(false);
-  return failed ? <span role="img" aria-label={alt || undefined} aria-hidden={!alt} className={`${className} grid place-items-center bg-ink font-mono text-sm text-paper`}>AKARI COFFEE</span> : <img src={`${assets}/${file}`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className={className} onError={() => setFailed(true)} />;
+  return failed ? <span role="img" aria-label={alt || undefined} aria-hidden={!alt} className={`${className} grid place-items-center bg-ink font-mono text-sm text-paper`}>AKARI COFFEE</span> : <img src={`${assets}/${file}`} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager && alt ? 'high' : undefined} decoding="async" className={className} onError={() => setFailed(true)} />;
 }
 
 function Signature() {
@@ -58,7 +60,7 @@ function RoastHero({ index, orbit, change, playing, setPlaying, add, openBag, co
     {moving && <div key={`circle-${orbit.turn}`} data-node-id={roast.ids[2]} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-20 size-[max(160vw,1900px)] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ animation: `roast-circle 950ms ${direction} both`, backgroundColor: roast.bg }}>
       <img src={`${assets}/${roast.circle}`} alt="" className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 scale-[2]" />
     </div>}
-    <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_37%,#fff3df33,transparent_65%)]" />
+    <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_49%_38%,#fff3df38,transparent_62%)]" />
     <header className={`${frame} relative z-20 flex h-[74px] items-center justify-between gap-3`}>
       <Signature />
       <nav aria-label="メインナビゲーション" className="hidden items-center gap-7 md:flex lg:gap-10">{nav.map(({ id, label }) => <a key={id} href={`#${id}`} className={`${caption} inline-flex min-h-11 items-center hover:underline hover:underline-offset-4`}>{label}</a>)}</nav>
@@ -70,43 +72,44 @@ function RoastHero({ index, orbit, change, playing, setPlaying, add, openBag, co
     </header>
 
     <div className={frame}>
-      <div className="relative flex h-[clamp(345px,39vw,540px)] flex-col items-center border-t border-current/35">
+      <div className="relative flex h-[clamp(274px,79vw,380px)] flex-col items-center border-t border-current/35 [container-type:inline-size] sm:h-[clamp(370px,40vw,540px)]">
         <div className={`${caption} absolute top-4 z-10 flex items-center gap-2 text-center sm:top-5`}><span className="size-1.5 rounded-full bg-current" /> THE ROAST SERIES <span aria-hidden="true">/</span> {code(index)}</div>
         <span aria-hidden="true" className="absolute left-0 top-[49%] hidden font-mono text-lg sm:block">+</span>
         <span aria-hidden="true" className="absolute right-0 top-[49%] hidden font-mono text-lg sm:block">+</span>
         <h1 className="sr-only">AKARI COFFEE — The Roast Series</h1>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[12%] bottom-[7%] grid place-items-center overflow-hidden">
-          {moving && <span key={`old-text-${orbit.turn}`} className={`${display} absolute leading-[1.06] tracking-[-.025em]`} style={{ fontSize: previousIndex === 1 ? 'clamp(5.8rem, 18vw, 17.5rem)' : 'clamp(7.8rem, 25vw, 23.5rem)', color: previous.word, animation: `roast-word-out 600ms ${direction} both` }}>{previous.name}</span>}
-          <span key={`text-${orbit.turn}`} data-node-id={roast.ids[0]} className={`${display} relative leading-[1.06] tracking-[-.025em]`} style={{ fontSize: index === 1 ? 'clamp(5.8rem, 18vw, 17.5rem)' : 'clamp(7.8rem, 25vw, 23.5rem)', color: roast.word, animation: moving ? `roast-word-in 800ms ${arrival} both` : undefined }}>{roast.name}</span>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[16%] bottom-[42%] grid place-items-center overflow-hidden sm:top-[9%] sm:bottom-[15%]">
+          {moving && <span key={`old-text-${orbit.turn}`} className={`${display} absolute leading-[1.06] tracking-[-.025em]`} style={{ fontSize: heroWordSize(previousIndex), color: previous.word, animation: `roast-word-out 600ms ${direction} both` }}>{previous.name}</span>}
+          <span key={`text-${orbit.turn}`} data-node-id={roast.ids[0]} className={`${display} relative leading-[1.06] tracking-[-.025em]`} style={{ fontSize: heroWordSize(index), color: roast.word, animation: moving ? `roast-word-in 800ms ${arrival} both` : undefined }}>{roast.name}</span>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[53%] aspect-square w-[min(101%,1250px)] -translate-x-1/2 -translate-y-1/2" data-node-id="21:75">
-          <div key={`orbit-${orbit.turn}`} className="absolute inset-0" style={{ '--orbit-from': `${orbit.angle + (moving ? 120 : 0)}deg`, '--orbit-to': `${orbit.angle}deg`, animation: moving ? `roast-beans 1200ms ${direction} both` : undefined } as CSSProperties}>
-            {beans.map(([file, x, y, angle, scale]) => <img key={file} src={`${assets}/${file}`} alt="" className="absolute max-w-none" style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) rotate(${angle}deg) scale(${scale / 5})` }} />)}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-12 bottom-0 overflow-hidden opacity-65 sm:top-8" data-node-id="21:75">
+          <div className="absolute left-1/2 top-[51%] aspect-square w-[min(96%,1200px)] -translate-x-1/2 -translate-y-1/2">
+            <div key={`orbit-${orbit.turn}`} className="absolute inset-0" style={{ '--orbit-from': `${orbit.angle + (moving ? 120 : 0)}deg`, '--orbit-to': `${orbit.angle}deg`, animation: moving ? `roast-beans 1200ms ${direction} both` : undefined } as CSSProperties}>
+              {beans.map(([file, x, y, angle, scale]) => <img key={file} src={`${assets}/${file}`} alt="" className="absolute max-w-none [scale:.58] sm:[scale:.85]" style={{ left: `${x}%`, top: `${y}%`, transform: `translate(-50%, -50%) rotate(${angle}deg) scale(${scale / 5})` }} />)}
+            </div>
           </div>
         </div>
-        <div className="pointer-events-none absolute left-1/2 top-[53%] aspect-square w-[clamp(205px,55vw,300px)] -translate-x-1/2 -translate-y-1/2 sm:w-[clamp(280px,35vw,428px)]">
-          <img src={`${assets}/572e4553bd1bbff0.svg`} aria-hidden="true" alt="" className="absolute left-[3%] top-[5%] size-full" />
-          {moving && <div key={`old-cup-${orbit.turn}`} aria-hidden="true" className="absolute inset-0" style={{ animation: `roast-cup-out 1080ms ${direction} both` }}><Photo key={previousCup} file={previousCup} alt="" className="size-full rounded-full object-contain" eager /></div>}
+        <div className="pointer-events-none absolute left-1/2 top-[59%] aspect-square w-[min(63cqw,250px)] -translate-x-1/2 -translate-y-1/2 sm:top-[52%] sm:w-[clamp(256px,33cqw,412px)]">
+          {moving && <div key={`old-cup-${orbit.turn}`} aria-hidden="true" className="absolute inset-0" style={{ animation: `roast-cup-out 1080ms ${direction} both` }}><Photo key={previousCup} file={previousCup} alt="" className={heroCupStyle} eager /></div>}
           <div key={`cup-${orbit.turn}`} data-node-id={returning ? '21:113' : roast.ids[1]} className="absolute inset-0" style={{ animation: moving ? `roast-cup-in 900ms ${arrival} both` : undefined }}>
-            <Photo file={heroCups[index]} alt={`${roast.ja}のコーヒーカップを真上から見た写真`} className="size-full rounded-full object-contain" eager />
+            <Photo file={heroCups[index]} alt={`${roast.ja}のコーヒーカップを真上から見た写真`} className={heroCupStyle} eager />
           </div>
         </div>
       </div>
-      <div className="relative z-10 grid items-end gap-5 pb-6 sm:pb-7 md:grid-cols-[1fr_auto_1fr] md:gap-7">
-        <div aria-live={playing ? 'off' : 'polite'} className="min-h-[103px]">
+      <div className="relative z-10 grid items-end gap-3 pb-6 sm:grid-cols-2 sm:gap-x-6 sm:pb-7 lg:grid-cols-[1fr_auto_1fr] lg:gap-7">
+        <div aria-live={playing ? 'off' : 'polite'} className="sm:min-h-[103px]">
           <div key={`note-${orbit.turn}`} data-node-id={roast.ids[3]} style={{ animation: moving ? `roast-note 440ms ${arrival} 210ms both` : undefined }}>
             <p className={caption}>{code(index)} / {roast.name} ROAST</p>
             <p lang="ja" className="mt-1 font-['Zen_Kaku_Gothic_New:Black'] text-[32px] leading-tight font-black lg:text-[40px]">{roast.ja}</p>
             <p className="mt-1.5 text-sm leading-relaxed">{roast.copy}</p>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 md:justify-center" aria-label="焙煎の切り替え">
+        <div role="group" className="flex flex-wrap items-center gap-x-0.5 gap-y-1 sm:col-span-2 sm:row-start-2 sm:justify-center lg:col-span-1 lg:row-start-auto lg:gap-1.5" aria-label="焙煎の切り替え">
           <button type="button" className={iconButton} onClick={() => change(index + 2)} aria-label="前の焙煎"><Icon kind="left" size={16} /></button>
           {roasts.map((item, id) => <button type="button" key={item.name} onClick={() => change(id)} aria-pressed={index === id} aria-label={`${item.name} / ${item.ja}`} className="grid size-11 place-items-center rounded-full font-mono text-sm hover:bg-black/10 aria-pressed:bg-paper aria-pressed:text-ink">{code(id)}</button>)}
           <button type="button" className={iconButton} onClick={() => change(index + 1)} aria-label="次の焙煎"><Icon kind="right" size={16} /></button>
           <button type="button" onClick={() => setPlaying(!playing)} aria-label="焙煎の自動再生" aria-pressed={playing} className="grid size-11 place-items-center rounded-full hover:bg-black/10"><Icon kind={playing ? 'pause' : 'play'} size={17} /></button>
         </div>
-        <div className="flex flex-wrap items-center gap-3 md:justify-end lg:gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end lg:gap-5">
           <p className="font-mono text-sm font-medium">200g <span className="ml-1">{yen(roast.price)}</span></p>
           <button type="button" onClick={() => add(index)} className={`${action} bg-ink text-paper hover:bg-[#48301e]`}>ADD TO BAG <Icon kind="up" size={16} /></button>
         </div>
