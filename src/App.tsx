@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
-const assets = '/assets';
+const assets = `${import.meta.env.BASE_URL}assets`;
 const roasts = [
   { name: 'LIGHT', ja: '浅煎り', notes: 'MANDARIN / WHITE FLOWER', copy: 'みかんと白い花の香り。朝の一杯に。', price: 1600, bg: '#ef9a2e', fg: '#24180f', word: '#fff3df', cup: 'f8da9c06979484eb.png', circle: '175a2ad594aae4ab.svg', ids: ['21:72', '21:110', '21:70', '21:114'] },
   { name: 'MEDIUM', ja: '中煎り', notes: 'ROASTED NUT / CARAMEL', copy: '焼いた木の実の甘さ。毎日飲む人に。', price: 1500, bg: '#b92c1c', fg: '#fff3df', word: '#ffc24a', cup: '2f07b2b465d501da.png', circle: '05264bb1d5854a51.svg', ids: ['21:73', '21:111', '21:68', '21:118'] },
