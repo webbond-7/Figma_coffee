@@ -9,6 +9,48 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'DM Mono:Medium';
+  src: url('https://static.figma.com/font/DMMono-Medium_1') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono:Regular';
+  src: url('https://static.figma.com/font/DMMono-Regular_1') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans JP:Bold';
+  src: url('/fonts/Noto_Sans_JP-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans JP:Regular';
+  src: url('/fonts/Noto_Sans_JP-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk:Bold';
+  src: url('https://static.figma.com/font/SpaceGrotesk_wght__1') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Grotesk:Regular';
+  src: url('https://static.figma.com/font/SpaceGrotesk_wght__1') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Zen Kaku Gothic New:Black';
   src: url('/fonts/Zen_Kaku_Gothic_New-Black.woff2');
   font-weight: 900;

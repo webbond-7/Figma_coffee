@@ -6,6 +6,7 @@ const roasts = [
   { name: 'MEDIUM', ja: '中煎り', notes: 'ROASTED NUT / CARAMEL', copy: '焼いた木の実の甘さ。毎日飲む人に。', price: 1500, bg: '#b92c1c', fg: '#fff3df', word: '#ffc24a', cup: '2f07b2b465d501da.png', circle: '05264bb1d5854a51.svg', ids: ['21:73', '21:111', '21:68', '21:118'] },
   { name: 'DARK', ja: '深煎り', notes: 'CACAO / BROWN SUGAR', copy: 'カカオのような苦み。ミルクにも合います。', price: 1550, bg: '#17453b', fg: '#fff3df', word: '#f2a443', cup: '9462f315c496f08b.png', circle: '9faa0ea49748ef19.svg', ids: ['21:74', '21:112', '21:69', '21:122'] },
 ] as const;
+const heroCups = ['3f0c34b04c3323af.png', roasts[1].cup, roasts[2].cup] as const;
 const beans = [
   ['e7109855340aa084.svg', 75.7, 80.6, 0, 4],
   ['05ea98c0ed4a179a.svg', 47.0, 84.2, -47, 3.5],
@@ -47,7 +48,7 @@ function RoastHero({ index, orbit, change, playing, setPlaying, add, openBag, co
   const previous = roasts[previousIndex];
   const moving = orbit.turn > 0;
   const returning = moving && index === 0;
-  const previousCup = previousIndex === 0 && orbit.turn > 1 ? '9978fe800422dbfc.png' : previous.cup;
+  const previousCup = heroCups[previousIndex];
   const direction = 'cubic-bezier(.76,0,.18,1)';
   const arrival = 'cubic-bezier(.16,1,.3,1)';
   const [mobileNav, setMobileNav] = useState(false);
@@ -87,7 +88,7 @@ function RoastHero({ index, orbit, change, playing, setPlaying, add, openBag, co
           <img src={`${assets}/572e4553bd1bbff0.svg`} aria-hidden="true" alt="" className="absolute left-[3%] top-[5%] size-full" />
           {moving && <div key={`old-cup-${orbit.turn}`} aria-hidden="true" className="absolute inset-0" style={{ animation: `roast-cup-out 1080ms ${direction} both` }}><Photo key={previousCup} file={previousCup} alt="" className="size-full rounded-full object-contain" eager /></div>}
           <div key={`cup-${orbit.turn}`} data-node-id={returning ? '21:113' : roast.ids[1]} className="absolute inset-0" style={{ animation: moving ? `roast-cup-in 900ms ${arrival} both` : undefined }}>
-            <Photo file={returning ? '9978fe800422dbfc.png' : roast.cup} alt={`${roast.ja}のコーヒーカップを真上から見た写真`} className="size-full rounded-full object-contain" eager />
+            <Photo file={heroCups[index]} alt={`${roast.ja}のコーヒーカップを真上から見た写真`} className="size-full rounded-full object-contain" eager />
           </div>
         </div>
       </div>
